@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.dataset.theme = savedScheme;
+      }
+      const skipIntroPref = localStorage.getItem('connectly_skip_intro') === '1';
+      const seenSession = sessionStorage.getItem('connectly_intro_seen') === '1';
+      if (skipIntroPref || seenSession) {
+        document.documentElement.dataset.skipSplash = 'true';
+      }
+      const hasToken = Boolean(localStorage.getItem('connectly_token') || sessionStorage.getItem('connectly_token'));
+      document.documentElement.dataset.authInitial = hasToken ? 'app' : 'auth';
+    } catch {}
+  </script>
+  <title>Connectly — Connect. Share. Belong.</title>
+  <meta name="description" content="Connectly — Connect. Share. Belong. An editorial, Instagram-inspired social platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- 1. INITIAL SPLASH SCREEN (~2s, once per session) -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Loading Connectly">
+    <div class="splash-inner">
+      <div class="splash-emblem">
+        <svg class="splash-orbit" viewBox="0 0 128 128" aria-hidden="true">
+          <circle cx="64" cy="64" r="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="48 16 140 24" stroke-linecap="round"/>
+          <circle cx="64" cy="8" r="3" fill="#A77C85"/>
+        </svg>
+        <div class="splash-logo-box" aria-hidden="true">
+          <svg viewBox="0 0 56 56" fill="none">
+            <rect width="56" height="56" rx="18" fill="#D8A6A0"/>
+            <path d="M34.5 19.2a10.6 10.6 0 1 0 0 17.6" stroke="#292629" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="37.2" cy="28" r="3.6" fill="#A77C85"/>
+          </svg>
+        </div>
+      </div>
+      <span class="splash-wordmark">CONNECTLY</span>
+      <p class="splash-tagline">Connect. Share. Belong.</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. FULL-PAGE AUTHENTICATION EXPERIENCE (LOGIN / SIGNUP / FORGOT PASSWORD)
+       ====================================================================== -->
+  <section id="auth-screen" class="auth-screen" aria-label="Connectly Account Access">
+    <div class="auth-screen-topbar">
+      <div class="brand-lockup">
+        <span class="brand-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="13" fill="#D8A6A0"/>
+            <path d="M24.6 13.8a7.4 7.4 0 1 0 0 12.4" stroke="#292629" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="26.8" cy="20" r="2.7" fill="#A77C85"/>
+          </svg>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-wordmark">Connectly</span>
+          <span class="brand-tagline">Connect. Share. Belong.</span>
+        </span>
+      </div>
+      <button type="button" class="icon-btn" id="auth-theme-btn" aria-label="Toggle color theme">
+        <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+
+    <div class="auth-two-col">
+      <!-- LEFT: Editorial Visual Collage & Brand Identity -->
+      <div class="auth-showcase">
+        <div class="auth-showcase-copy">
+          <span class="editorial-kicker">Editorial Social Network</span>
+          <h1>Your world. Your people. Your moments.</h1>
+          <p class="muted-text">A calm, thoughtfully curated space to share photography, visual notes, and authentic stories with people who care.</p>
+        </div>
+
+        <div class="auth-collage" aria-hidden="true">
+          <div class="collage-card collage-main">
+            <img src="/assets/seed/post-design-system.svg" alt="">
+            <div class="collage-caption">
+              <img src="/assets/seed/avatar-aria.svg" alt="" class="collage-avatar">
+              <div>
+                <strong>@aria_chen</strong>
+                <span>Design &amp; calm spaces</span>
+              </div>
+            </div>
+          </div>
+          <div class="collage-card collage-float-top">
+            <img src="/assets/seed/post-aurora-walk.svg" alt="">
+          </div>
+          <div class="collage-card collage-float-bottom">
+            <img src="/assets/seed/post-weekend-matcha.svg" alt="">
+          </div>
+          <div class="collage-chip">
+            <img src="/assets/seed/avatar-liam.svg" alt="" class="collage-avatar">
+            <span><strong>Liam Mercer</strong> shared a story</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Login / Signup / Forgot Password Cards -->
+      <div class="auth-panel-col">
+        <!-- LOGIN PANEL -->
+        <div id="auth-view-login" class="card auth-card">
+          <div class="auth-card-head">
+            <span class="brand-logo-mark small" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="11" fill="#D8A6A0"/>
+                <path d="M22.2 12.4a6.6 6.6 0 1 0 0 11.2" stroke="#292629" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="24" cy="18" r="2.4" fill="#A77C85"/>
+              </svg>
+            </span>
+            <h2>Welcome back</h2>
+            <p class="muted-text">Log in to continue connecting.</p>
+          </div>
+
+          <div class="form-banner-error hidden" id="page-login-error" role="alert"></div>
+
+          <form id="page-login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="page-login-identifier">Email or username</label>
+              <input type="text" id="page-login-identifier" name="identifier" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required data-error="page-login-id-err" placeholder="e.g. aria@connectly.app or aria_chen">
+              <div id="page-login-id-err" class="error-msg">Enter your email address or username.</div>
+            </div>
+
+            <div class="field">
+              <label for="page-login-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="page-login-password" name="password" autocomplete="current-password" enterkeyhint="done" required minlength="6" data-error="page-login-pw-err" placeholder="Enter your password">
+                <button type="button" class="toggle-pw-btn" aria-pressed="false" aria-label="Show password" data-toggle-pw="page-login-password">Show</button>
+              </div>
+              <div id="page-login-pw-err" class="error-msg">Password must be at least 6 characters.</div>
+            </div>
+
+            <div class="auth-options-row">
+              <label class="checkbox-inline" for="page-login-remember">
+                <input type="checkbox" id="page-login-remember" checked>
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="text-link-btn" id="go-forgot-btn">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="page-login-submit">Log In</button>
+          </form>
+
+          <div class="auth-divider"><span>OR</span></div>
+
+          <div class="auth-alt-actions">
+            <button type="button" class="btn btn-soft btn-full btn-sm" id="page-fill-demo-btn">
+              Fill Demo Creator Account (aria@connectly.app)
+            </button>
+          </div>
+
+          <p class="auth-switch-line">
+            Don't have an account?
+            <button type="button" class="text-link-btn" id="go-register-btn">Sign up</button>
+          </p>
+        </div>
+
+        <!-- SIGNUP PANEL -->
+        <div id="auth-view-register" class="card auth-card hidden">
+          <div class="auth-card-head">
+            <span class="brand-logo-mark small" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="11" fill="#D8A6A0"/>
+                <path d="M22.2 12.4a6.6 6.6 0 1 0 0 11.2" stroke="#292629" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="24" cy="18" r="2.4" fill="#A77C85"/>
+              </svg>
+            </span>
+            <h2>Create your account</h2>
+            <p class="muted-text">Join Connectly and start sharing your moments.</p>
+          </div>
+
+          <div class="form-banner-error hidden" id="page-reg-error" role="alert"></div>
+
+          <form id="page-register-form" class="auth-form" novalidate>
+            <div class="signup-avatar-picker">
+              <div class="avatar avatar-md" id="page-reg-avatar-preview">You</div>
+              <div class="signup-avatar-meta">
+                <label for="page-reg-avatar" class="btn btn-ghost btn-sm">Upload Photo (Optional)</label>
+                <input type="file" id="page-reg-avatar" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="visually-hidden">
+                <span class="field-hint">JPG, PNG, or WebP up to 5 MB</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="page-reg-fullname">Full name</label>
+              <input type="text" id="page-reg-fullname" name="fullName" autocomplete="name" enterkeyhint="next" required minlength="2" maxlength="60" data-error="page-reg-name-err" placeholder="Your full name">
+              <div id="page-reg-name-err" class="error-msg">Enter your full name (2–60 characters).</div>
+            </div>
+
+            <div class="field">
+              <label for="page-reg-username">Username</label>
+              <span id="page-reg-username-hint" class="field-hint">3–24 lowercase letters, numbers, or underscores</span>
+              <input type="text" id="page-reg-username" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required pattern="[a-z0-9_]{3,24}" aria-describedby="page-reg-username-hint" data-error="page-reg-user-err" placeholder="your_handle">
+              <div id="page-reg-username-status" class="username-status" aria-live="polite"></div>
+              <div id="page-reg-user-err" class="error-msg">Use 3–24 lowercase letters, numbers, or underscores.</div>
+            </div>
+
+            <div class="field">
+              <label for="page-reg-email">Email address</label>
+              <input type="email" id="page-reg-email" name="email" autocomplete="email" spellcheck="false" enterkeyhint="next" required data-error="page-reg-email-err" placeholder="you@example.com">
+              <div id="page-reg-email-err" class="error-msg">Enter a valid email address.</div>
+            </div>
+
+            <div class="field">
+              <label for="page-reg-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="page-reg-password" name="password" autocomplete="new-password" enterkeyhint="next" required minlength="6" data-error="page-reg-pw-err" placeholder="At least 6 characters">
+                <button type="button" class="toggle-pw-btn" aria-pressed="false" aria-label="Show password" data-toggle-pw="page-reg-password">Show</button>
+              </div>
+              <div class="strength-row" aria-live="polite">
+                <div class="strength-bar"><div id="page-reg-strength-fill" class="strength-fill"></div></div>
+                <span id="page-reg-strength-text" class="field-hint">Password strength</span>
+              </div>
+              <div id="page-reg-pw-err" class="error-msg">Password must be at least 6 characters.</div>
+            </div>
+
+            <div class="field">
+              <label for="page-reg-confirm">Confirm password</label>
+              <div class="password-wrap">
+                <input type="password" id="page-reg-confirm" name="confirmPassword" autocomplete="new-password" enterkeyhint="done" required minlength="6" data-error="page-reg-confirm-err" placeholder="Re-enter your password">
+                <button type="button" class="toggle-pw-btn" aria-pressed="false" aria-label="Show confirm password" data-toggle-pw="page-reg-confirm">Show</button>
+              </div>
+              <div id="page-reg-confirm-err" class="error-msg">Passwords must match.</div>
+            </div>
+
+            <label class="checkbox-inline" for="page-reg-terms">
+              <input type="checkbox" id="page-reg-terms" required>
+              <span>I agree to the Connectly Community Guidelines &amp; Terms</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full" id="page-reg-submit">Create Account</button>
+          </form>
+
+          <p class="auth-switch-line">
+            Already have an account?
+            <button type="button" class="text-link-btn" id="go-login-from-reg-btn">Log in</button>
+          </p>
+        </div>
+
+        <!-- FORGOT PASSWORD PANEL -->
+        <div id="auth-view-forgot" class="card auth-card hidden">
+          <div class="auth-card-head">
+            <span class="brand-logo-mark small" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="11" fill="#D8A6A0"/>
+                <path d="M22.2 12.4a6.6 6.6 0 1 0 0 11.2" stroke="#292629" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="24" cy="18" r="2.4" fill="#A77C85"/>
+              </svg>
+            </span>
+            <h2>Reset your password</h2>
+            <p class="muted-text">Enter the email associated with your Connectly account.</p>
+          </div>
+
+          <div class="form-banner-error hidden" id="page-forgot-feedback" role="alert"></div>
+
+          <form id="page-forgot-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="page-forgot-email">Email address</label>
+              <input type="email" id="page-forgot-email" name="email" autocomplete="email" spellcheck="false" enterkeyhint="done" required data-error="page-forgot-email-err" placeholder="you@example.com">
+              <div id="page-forgot-email-err" class="error-msg">Enter a valid email address.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="page-forgot-submit">Request Password Reset</button>
+          </form>
+
+          <p class="auth-switch-line">
+            <button type="button" class="text-link-btn" id="go-login-from-forgot-btn">Back to log in</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. MAIN INSTAGRAM-INSPIRED APPLICATION SHELL
+       ====================================================================== -->
+  <div id="app-shell-root" class="app-shell-root">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <!-- Mobile & Tablet Top Bar -->
+    <header class="mobile-topbar">
+      <button type="button" class="brand-lockup brand-trigger" data-nav="home" aria-label="Connectly Home">
+        <span class="brand-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="11" fill="#D8A6A0"/>
+            <path d="M22.2 12.4a6.6 6.6 0 1 0 0 11.2" stroke="#292629" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="24" cy="18" r="2.4" fill="#A77C85"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Connectly</span>
+      </button>
+
+      <div class="mobile-topbar-actions">
+        <button type="button" class="icon-btn" id="mobile-search-btn" aria-label="Search Connectly">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" class="icon-btn notif-bell-btn" popovertarget="notif-popover" aria-label="Notifications">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge-dot hidden" data-notif-badge>0</span>
+        </button>
+        <button type="button" class="icon-btn" id="mobile-theme-btn" aria-label="Toggle color theme">
+          <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <!-- LEFT SIDEBAR -->
+      <aside class="left-sidebar" aria-label="Sidebar navigation">
+        <div class="sidebar-sticky">
+          <div class="sidebar-brand">
+            <button type="button" class="brand-lockup brand-trigger" data-nav="home">
+              <span class="brand-logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <rect width="40" height="40" rx="13" fill="#D8A6A0"/>
+                  <path d="M24.6 13.8a7.4 7.4 0 1 0 0 12.4" stroke="#292629" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="26.8" cy="20" r="2.7" fill="#A77C85"/>
+                </svg>
+              </span>
+              <span class="brand-text-group">
+                <span class="brand-wordmark">Connectly</span>
+                <span class="brand-tagline">Connect. Share. Belong.</span>
+              </span>
+            </button>
+          </div>
+
+          <nav class="primary-nav" aria-label="Primary">
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-item is-active" data-nav="home" aria-current="page">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <span>Home</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" id="sidebar-search-btn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span>Search</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="explore">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  <span>Explore</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="messages">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>Messages</span>
+                  <span class="nav-pill-badge hidden" data-msg-badge>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="notifications">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                  <span>Notifications</span>
+                  <span class="nav-pill-badge hidden" data-notif-badge>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" id="sidebar-create-btn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                  <span>Create</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="bookmarks">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  <span>Bookmarks</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="profile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Profile</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-nav="settings">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                  <span>More &amp; Settings</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="sidebar-account" id="sidebar-account-box"></div>
+        </div>
+      </aside>
+
+      <!-- CENTER SECTION -->
+      <main id="main-content" class="center-column" tabindex="-1">
+        <header class="feed-topbar">
+          <div class="feed-topbar-title">
+            <h1 id="view-title">Home Feed</h1>
+          </div>
+
+          <div class="feed-topbar-actions">
+            <button type="button" class="search-trigger-pill" id="desktop-search-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search people or #tags…</span>
+              <kbd class="kbd-hint">/</kbd>
+            </button>
+
+            <button type="button" class="icon-btn notif-bell-btn anchor-notif-trigger" popovertarget="notif-popover" id="desktop-notif-btn" aria-label="Open notifications dropdown">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="badge-dot hidden" data-notif-badge>0</span>
+            </button>
+
+            <button type="button" class="icon-btn" id="desktop-theme-btn" aria-label="Toggle dark or light mode">
+              <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- VIEW: HOME / BOOKMARKS FEED -->
+        <div id="view-feed" class="view-panel is-active">
+          <!-- Stories Section -->
+          <section class="card stories-card" aria-label="Creator stories">
+            <div class="stories-track" id="stories-track"></div>
+          </section>
+
+          <!-- Create Post Input Card -->
+          <section class="card composer-card" aria-label="Create a post">
+            <div class="composer-row">
+              <div class="composer-avatar" id="composer-avatar-slot"></div>
+              <button type="button" class="composer-prompt-btn" id="inline-composer-trigger">
+                Share a photo, thought, or moment…
+              </button>
+            </div>
+            <div class="composer-toolbar">
+              <button type="button" class="chip-action" id="inline-photo-trigger">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Photo</span>
+              </button>
+              <button type="button" class="chip-action" id="inline-tag-trigger">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+                <span>Hashtag</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm composer-publish-cta" id="inline-open-post-btn">
+                Create Post
+              </button>
+            </div>
+          </section>
+
+          <!-- Feed Scope Tabs & Active Hashtag Filter -->
+          <div class="feed-controls-row" id="feed-controls-row">
+            <div class="segmented-tabs" role="tablist" aria-label="Feed filter">
+              <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-feed-scope="all">For You</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-feed-scope="following">Following</button>
+            </div>
+
+            <div class="active-filter-pill hidden" id="active-filter-pill">
+              <span id="active-filter-label">#designsystems</span>
+              <button type="button" class="clear-filter-btn" id="clear-filter-btn" aria-label="Clear filter">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <section id="feed-list" class="feed-list" aria-label="Posts feed" aria-busy="false"></section>
+
+          <div class="feed-pagination" id="feed-pagination">
+            <button type="button" class="btn btn-ghost hidden" id="load-more-btn">Load more posts</button>
+            <div id="feed-sentinel" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: DEDICATED INSTAGRAM-INSPIRED EXPLORE PAGE -->
+        <div id="view-explore" class="view-panel hidden" aria-label="Explore Connectly">
+          <div class="card explore-header-card">
+            <search>
+              <form id="explore-search-form" class="search-overlay-form" onsubmit="return false;">
+                <label for="explore-search-input" class="visually-hidden">Search Explore</label>
+                <svg class="search-overlay-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="explore-search-input" placeholder="Search trending posts, creators, or #hashtags…" autocomplete="off" spellcheck="false">
+              </form>
+            </search>
+            <div class="explore-categories" id="explore-categories"></div>
+          </div>
+
+          <section id="explore-grid" class="explore-grid" aria-label="Explore posts grid"></section>
+        </div>
+
+        <!-- VIEW: NOTIFICATIONS -->
+        <div id="view-notifications" class="view-panel hidden" aria-label="Notifications page">
+          <div class="card section-card">
+            <div class="section-header-row">
+              <div>
+                <h2>Activity &amp; Notifications</h2>
+                <p class="muted-text">Stay updated on new followers, likes, and replies.</p>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" id="mark-all-read-page-btn">Mark all read</button>
+            </div>
+            <div id="notifications-page-list" class="notifications-list"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: MESSAGES -->
+        <div id="view-messages" class="view-panel hidden" aria-label="Messages inbox">
+          <div class="card messages-shell">
+            <aside class="messages-sidebar" aria-label="Conversations">
+              <div class="messages-sidebar-head">
+                <h2>Messages</h2>
+                <button type="button" class="btn btn-soft btn-sm" id="new-message-btn">New Chat</button>
+              </div>
+              <ul class="thread-list" id="messages-thread-list"></ul>
+            </aside>
+            <section class="messages-chat-pane" aria-label="Active conversation">
+              <div class="chat-pane-head" id="chat-pane-head"></div>
+              <div class="chat-messages-scroll" id="chat-messages-scroll"></div>
+              <form class="chat-composer" id="chat-composer-form">
+                <label for="chat-message-input" class="visually-hidden">Write a message</label>
+                <input type="text" id="chat-message-input" name="message" placeholder="Write a message…" autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <!-- VIEW: PROFILE -->
+        <div id="view-profile" class="view-panel hidden" aria-label="User profile">
+          <div id="profile-container"></div>
+        </div>
+
+        <!-- VIEW: SETTINGS -->
+        <div id="view-settings" class="view-panel hidden" aria-label="Settings">
+          <div class="card section-card settings-card">
+            <h2>Appearance &amp; Theme</h2>
+            <p class="muted-text">Choose how Connectly looks on this device. System follows your OS setting automatically.</p>
+            <div class="theme-tri-control" role="group" aria-label="Theme preference">
+              <button type="button" class="theme-option" data-theme-choice="system">
+                <span class="theme-option-title">System</span>
+                <span class="theme-option-desc">Match device</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="light">
+                <span class="theme-option-title">Light</span>
+                <span class="theme-option-desc">Warm ivory &amp; rose</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="dark">
+                <span class="theme-option-title">Dark</span>
+                <span class="theme-option-desc">Deep charcoal</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card section-card settings-card">
+            <h2>Experience &amp; Preferences</h2>
+            <div class="settings-list">
+              <label class="setting-toggle-row" for="pref-notif-sound">
+                <span>
+                  <strong>Toast Notifications</strong>
+                  <small>Show confirmation banners for likes, follows, and posts</small>
+                </span>
+                <input type="checkbox" id="pref-notif-sound" checked>
+              </label>
+              <label class="setting-toggle-row" for="pref-show-intro">
+                <span>
+                  <strong>Show Intro Animation on Launch</strong>
+                  <small>Play the full-screen Connectly introduction once per browser session</small>
+                </span>
+                <input type="checkbox" id="pref-show-intro" checked>
+              </label>
+              <div class="setting-toggle-row">
+                <span>
+                  <strong>Brand Intro</strong>
+                  <small>Preview the Connectly splash screen animation anytime</small>
+                </span>
+                <button type="button" class="btn btn-soft btn-sm" id="replay-splash-btn">Play Intro</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card section-card settings-card" id="settings-privacy-card"></div>
+
+          <div class="card section-card settings-card" id="settings-account-card"></div>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="right-sidebar" aria-label="Discovery sidebar">
+        <div class="sidebar-sticky right-sticky">
+          <section class="card sidebar-widget" id="right-user-summary"></section>
+
+          <section class="card sidebar-widget">
+            <div class="widget-header">
+              <h2>Suggested Accounts</h2>
+              <button type="button" class="text-link-btn" id="refresh-suggestions-btn">Refresh</button>
+            </div>
+            <ul class="suggested-users-list" id="suggested-users-list"></ul>
+          </section>
+
+          <section class="card sidebar-widget">
+            <div class="widget-header">
+              <h2>Trending Hashtags</h2>
+            </div>
+            <div class="hashtags-cloud" id="trending-hashtags-list"></div>
+          </section>
+
+          <section class="card sidebar-widget">
+            <div class="widget-header">
+              <h2>Discover People</h2>
+            </div>
+            <ul class="popular-posts-list" id="popular-posts-list"></ul>
+            <button type="button" class="btn btn-soft btn-sm btn-full" id="discover-people-btn">
+              Browse All Creators
+            </button>
+          </section>
+
+          <footer class="sidebar-footer">
+            <p>Connectly &copy; 2026 &middot; Connect. Share. Belong.</p>
+          </footer>
+        </div>
+      </aside>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="mobile-nav-btn is-active" data-nav="home" aria-label="Home">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="explore" aria-label="Explore">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="mobile-nav-btn mobile-nav-create" id="mobile-create-btn" aria-label="Create Post">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="messages" aria-label="Messages">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Messages</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="profile" aria-label="Profile">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- NOTIFICATION DROPDOWN POPOVER -->
+  <div id="notif-popover" popover="auto" class="notif-popover anchored-overlay" aria-labelledby="notif-popover-title">
+    <div class="popover-header">
+      <h2 id="notif-popover-title">Notifications</h2>
+      <div class="popover-header-actions">
+        <button type="button" class="text-link-btn" id="popover-mark-read-btn">Mark all read</button>
+        <button type="button" class="icon-btn icon-btn-sm" popovertarget="notif-popover" popovertargetaction="hide" aria-label="Close notifications">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="notif-popover-list" class="notif-popover-list"></div>
+    <div class="popover-footer">
+      <button type="button" class="text-link-btn" id="view-all-notifs-btn">View all activity</button>
+    </div>
+  </div>
+
+  <!-- POST THREE-DOT OPTIONS MENU POPOVER -->
+  <div id="post-options-popover" popover="auto" class="post-options-popover" aria-label="Post options">
+    <div id="post-options-list" class="post-options-list"></div>
+  </div>
+
+  <!-- CREATE / EDIT POST DIALOG -->
+  <dialog id="post-dialog" class="connectly-dialog post-dialog" closedby="any" aria-labelledby="post-dialog-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="post-dialog" aria-label="Close post composer">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="post-dialog-title">Create Post</h1>
+      <div class="form-banner-error hidden" id="post-server-error" role="alert"></div>
+
+      <form id="post-form" novalidate>
+        <input type="hidden" id="post-edit-id" value="">
+        <div class="field">
+          <label for="post-caption">Caption</label>
+          <textarea id="post-caption" name="caption" rows="4" maxlength="1000" placeholder="Write a caption…" autofocus></textarea>
+          <div class="caption-meta-row">
+            <div class="quick-tags">
+              <button type="button" class="mini-tag-btn" data-insert-tag="#uiux">#uiux</button>
+              <button type="button" class="mini-tag-btn" data-insert-tag="#photography">#photography</button>
+              <button type="button" class="mini-tag-btn" data-insert-tag="#creativity">#creativity</button>
+            </div>
+            <span class="char-counter" id="post-char-count">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="field-split">
+          <div class="field">
+            <label for="post-hashtags-input">Hashtags</label>
+            <input type="text" id="post-hashtags-input" name="hashtags" placeholder="#editorial #connectly" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="post-location-input">Location (Optional)</label>
+            <input type="text" id="post-location-input" name="location" maxlength="80" placeholder="e.g. San Francisco, CA">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="post-image-input">Photo</label>
+          <div class="upload-dropzone" id="post-upload-dropzone">
+            <input type="file" id="post-image-input" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="visually-hidden">
+            <label for="post-image-input" class="upload-dropzone-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Choose a photo or drag &amp; drop (max 5 MB)</span>
+            </label>
+          </div>
+          <div class="image-preview-box hidden" id="post-image-preview-box">
+            <img id="post-image-preview" src="" alt="Selected post image preview">
+            <button type="button" class="remove-preview-btn" id="remove-post-image-btn" aria-label="Remove selected image">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="upload-progress-wrap hidden" id="post-upload-progress-wrap">
+          <span class="field-hint" id="post-upload-progress-label">Publishing post…</span>
+          <progress id="post-upload-progress" max="100" value="40"></progress>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog="post-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="post-submit-btn">Publish</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DELETE / CONFIRMATION DIALOG -->
+  <dialog id="confirm-dialog" class="connectly-dialog confirm-dialog" closedby="closerequest" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-shell">
+      <h1 id="confirm-dialog-title">Confirm Action</h1>
+      <p id="confirm-dialog-message" class="muted-text"></p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" autofocus>Cancel</button>
+        <button value="confirm" class="btn btn-danger" id="confirm-dialog-accept">Confirm</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- REPORT POST DIALOG -->
+  <dialog id="report-dialog" class="connectly-dialog" closedby="any" aria-labelledby="report-dialog-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="report-dialog" aria-label="Close report dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="report-dialog-title">Report Content</h1>
+      <p class="muted-text" id="report-dialog-subtitle">Help keep Connectly safe and authentic. Why are you submitting this report?</p>
+      <form id="report-form" class="auth-form">
+        <input type="hidden" id="report-target-type" value="post">
+        <input type="hidden" id="report-post-id" value="">
+        <fieldset class="report-reasons">
+          <legend class="visually-hidden">Report reason</legend>
+          <label class="report-radio-row"><input type="radio" name="reason" value="spam" checked> <span>Spam or misleading promotion</span></label>
+          <label class="report-radio-row"><input type="radio" name="reason" value="harassment"> <span>Harassment or unkind content</span></label>
+          <label class="report-radio-row"><input type="radio" name="reason" value="intellectual_property"> <span>Uncredited or copied work</span></label>
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog="report-dialog">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- IMAGE VIEWER / LIGHTBOX DIALOG -->
+  <dialog id="image-viewer-dialog" class="connectly-dialog image-viewer-dialog" closedby="any" aria-labelledby="image-viewer-caption">
+    <div class="image-viewer-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="image-viewer-dialog" aria-label="Close image viewer">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <img id="image-viewer-img" src="" alt="Full size post image">
+      <p id="image-viewer-caption" class="image-viewer-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- PROFILE QUICK-VIEW DIALOG -->
+  <dialog id="profile-quickview-dialog" class="connectly-dialog quickview-dialog" closedby="any" aria-labelledby="quickview-name">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="profile-quickview-dialog" aria-label="Close profile preview">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="quickview-body"></div>
+    </div>
+  </dialog>
+
+  <!-- EDIT PROFILE DIALOG -->
+  <dialog id="edit-profile-dialog" class="connectly-dialog" closedby="any" aria-labelledby="edit-profile-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="edit-profile-dialog" aria-label="Close edit profile">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="edit-profile-title">Edit Profile</h1>
+      <div class="form-banner-error hidden" id="edit-profile-error" role="alert"></div>
+
+      <form id="edit-profile-form" novalidate>
+        <div class="edit-avatar-row">
+          <div id="edit-avatar-preview-wrap" class="edit-avatar-preview-wrap"></div>
+          <div>
+            <label for="edit-avatar-input" class="btn btn-soft btn-sm">Change Photo</label>
+            <input type="file" id="edit-avatar-input" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="visually-hidden">
+            <p class="field-hint">JPG, PNG, or WebP up to 5 MB</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-cover-input">Cover Image (Optional)</label>
+          <div class="edit-cover-row">
+            <div id="edit-cover-preview-wrap" class="edit-cover-preview-wrap"></div>
+            <label for="edit-cover-input" class="btn btn-soft btn-sm">Upload Cover</label>
+            <input type="file" id="edit-cover-input" name="coverImage" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="visually-hidden">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-fullname">Full Name <span aria-hidden="true">*</span></label>
+          <input type="text" id="edit-fullname" name="fullName" autocomplete="name" required minlength="2" maxlength="60" data-error="edit-name-error" autofocus>
+          <div id="edit-name-error" class="error-msg">Full name must be 2–60 characters.</div>
+        </div>
+
+        <div class="field">
+          <label for="edit-username">Username <span aria-hidden="true">*</span></label>
+          <input type="text" id="edit-username" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required pattern="[a-z0-9_]{3,24}" data-error="edit-user-error">
+          <div id="edit-user-error" class="error-msg">3–24 lowercase letters, numbers, or underscores.</div>
+        </div>
+
+        <div class="field-split">
+          <div class="field">
+            <label for="edit-role">Role / Title</label>
+            <input type="text" id="edit-role" name="roleBadge" maxlength="30" placeholder="e.g. Product Designer">
+          </div>
+          <div class="field">
+            <label for="edit-location">Location</label>
+            <input type="text" id="edit-location" name="location" maxlength="60" placeholder="e.g. San Francisco, CA">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-website">Website (Optional)</label>
+          <input type="url" id="edit-website" name="website" maxlength="120" placeholder="https://yourportfolio.com">
+        </div>
+
+        <div class="field">
+          <label for="edit-bio">Bio</label>
+          <textarea id="edit-bio" name="bio" rows="3" maxlength="200" placeholder="Tell the community about yourself…"></textarea>
+        </div>
+
+        <label class="checkbox-inline" for="edit-private">
+          <input type="checkbox" id="edit-private" name="isPrivate">
+          <span>Private account (require follow approval before sharing posts)</span>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog="edit-profile-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="edit-profile-save-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- FOLLOWERS / FOLLOWING DIALOG -->
+  <dialog id="connections-dialog" class="connectly-dialog" closedby="any" aria-labelledby="connections-dialog-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="connections-dialog" aria-label="Close connections list">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="connections-dialog-title">Connections</h1>
+      <div id="connections-list" class="connections-list"></div>
+    </div>
+  </dialog>
+
+  <!-- LIVE SEARCH OVERLAY DIALOG -->
+  <dialog id="search-dialog" class="connectly-dialog search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="search-dialog" aria-label="Close search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="search-dialog-title" class="visually-hidden">Search Connectly</h1>
+      <search>
+        <form id="live-search-form" class="search-overlay-form" onsubmit="return false;">
+          <label for="live-search-input" class="visually-hidden">Search users or posts</label>
+          <svg class="search-overlay-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="live-search-input" name="q" placeholder="Search creators by name, @username, or #tag…" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus>
+        </form>
+      </search>
+      <div id="search-results-container" class="search-results-container"></div>
+    </div>
+  </dialog>
+
+  <!-- FULL-SCREEN STORY VIEWER DIALOG -->
+  <dialog id="story-dialog" class="connectly-dialog story-dialog" closedby="any" aria-labelledby="story-author-name">
+    <div class="story-viewer-frame" id="story-viewer-body"></div>
+  </dialog>
+
+  <!-- POST DETAIL & COMMENTS DIALOG -->
+  <dialog id="post-detail-dialog" class="connectly-dialog post-detail-dialog" closedby="any" aria-labelledby="post-detail-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="post-detail-dialog" aria-label="Close post detail">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="post-detail-title" class="visually-hidden">Post Details</h1>
+      <div id="post-detail-body"></div>
+    </div>
+  </dialog>
+
+  <!-- CREATE STORY DIALOG -->
+  <dialog id="create-story-dialog" class="connectly-dialog" closedby="any" aria-labelledby="create-story-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="create-story-dialog" aria-label="Close story creator">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="create-story-title">Add to Your Story</h1>
+      <p class="muted-text">Stories stay visible for 24 hours.</p>
+      <div class="form-banner-error hidden" id="create-story-error" role="alert"></div>
+
+      <form id="create-story-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="story-image-input">Story Photo <span aria-hidden="true">*</span></label>
+          <div class="upload-dropzone">
+            <input type="file" id="story-image-input" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="visually-hidden" required>
+            <label for="story-image-input" class="upload-dropzone-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Choose a photo for your 24h story (max 5 MB)</span>
+            </label>
+          </div>
+          <div class="image-preview-box hidden" id="story-image-preview-box">
+            <img id="story-image-preview" src="" alt="Selected story image preview">
+            <button type="button" class="remove-preview-btn" id="remove-story-image-btn" aria-label="Remove selected story image">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="story-text-input">Overlay Text (Optional)</label>
+          <input type="text" id="story-text-input" name="textOverlay" maxlength="200" placeholder="Add a short caption overlay…">
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog="create-story-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="story-submit-btn">Share Story</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- NEW DIRECT CHAT DIALOG -->
+  <dialog id="new-chat-dialog" class="connectly-dialog" closedby="any" aria-labelledby="new-chat-title">
+    <div class="dialog-shell">
+      <button type="button" class="dialog-close-btn" data-close-dialog="new-chat-dialog" aria-label="Close new chat dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h1 id="new-chat-title">New Message</h1>
+      <div class="field" style="margin-top:8px;">
+        <label for="new-chat-search-input" class="visually-hidden">Find a person to message</label>
+        <input type="search" id="new-chat-search-input" placeholder="Search creators by name or @username…" autocomplete="off" spellcheck="false" autofocus>
+      </div>
+      <div id="new-chat-results" class="connections-list" style="margin-top:12px;"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container & Accessibility Announcer -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
